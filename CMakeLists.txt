@@ -508,7 +508,7 @@ if(NOT BUILD_BVT)
                     COMMAND ${CMAKE_COMMAND} -E copy ${CSO_SHADER_FILES} $<TARGET_FILE_DIR:spritebatchtest>
                     COMMAND_EXPAND_LISTS)
 
-  add_dependencies(spritebatchtest compileHLSLShaders)
+  add_dependencies(compileHLSLShaders spritebatchtest)
 endif()
 
 message(STATUS "Enabled tests: ${TEST_EXES}")
