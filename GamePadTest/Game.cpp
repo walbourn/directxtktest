@@ -27,6 +27,8 @@ using namespace GameInput::v1;
 using namespace GameInput::v2;
 #elif GAMEINPUT_API_VERSION == 3
 using namespace GameInput::v3;
+#elif GAMEINPUT_API_VERSION == 4
+using namespace GameInput::v4;
 #endif
 #elif defined(USING_WINDOWS_GAMING_INPUT)
 #ifdef _MSC_VER
@@ -270,6 +272,17 @@ void Game::Update(DX::StepTimer const&)
                         }
                         else
                         {
+                        #if GAMEINPUT_API_VERSION >= 4
+                            if(idevice->IsConnected())
+                            {
+                                OutputDebugStringA("             Device connected\n");
+                            }
+                            else
+                            {
+                                OutputDebugStringA("             Device not connected\n");
+                            }
+
+                        #else // GAMEINPUT_API_VERSION <= 3
                             auto status = idevice->GetDeviceStatus();
                             switch (status)
                             {
@@ -277,6 +290,8 @@ void Game::Update(DX::StepTimer const&)
                                 case GameInputDeviceConnected:  OutputDebugStringA("             Device connected\n"); break;
                                 default:                        OutputDebugStringA("             Failed getting device status\n"); break;
                             }
+
+                        #endif
 
                         #if GAMEINPUT_API_VERSION == 0
                             GameInputBatteryState battery;
