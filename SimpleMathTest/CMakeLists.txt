@@ -11,6 +11,7 @@ project (simplemathtest
 option(BUILD_FOR_ONECORE   "Build for OneCore (Windows 10/Windows 11)" OFF)
 option(BUILD_AVX_TEST      "Build for /arch:AVX" OFF)
 option(BUILD_AVX2_TEST     "Build for /arch:AVX2" OFF)
+option(BUILD_CXX20         "Build for C++ 20" OFF)
 option(BUILD_DISABLE_SVML  "Disable use of SVML" OFF)
 option(BUILD_NO_INTRINSICS "Disable use of compiler intrinsics" OFF)
 
@@ -18,7 +19,14 @@ if(MINGW OR (NOT WIN32))
    set(BUILD_FOR_ONECORE OFF)
 endif()
 
-set(CMAKE_CXX_STANDARD 17)
+if(BUILD_CXX20)
+    message(STATUS "Building for C++20 Standard")
+    set(CMAKE_CXX_STANDARD 20)
+else()
+    message(STATUS "Building for C++17 Standard (default)")
+    set(CMAKE_CXX_STANDARD 17)
+endif()
+
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
 
